@@ -114,4 +114,15 @@ bool options::details::isFalsy(const std::string &value)
 {
     return value == "0" || utils::toLower(value) == "no" || utils::toLower(value) == "false" || utils::toLower(value) == "off";
 }
+
+std::vector<DriverMetadata> driverMetadata()
+{
+    std::vector<DriverMetadata> output;
+
+    for (const auto &driver : DRIVERS) {
+        output.push_back(DriverMetadata{ driver.second->name(), driver.second->description(), driver.second->fileNameSuffixes() });
+    }
+
+    return output;
+}
 }

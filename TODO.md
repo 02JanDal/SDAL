@@ -1,0 +1,1 @@
+* Consider https://github.com/JakubAndrysek/MkDoxy for documentation

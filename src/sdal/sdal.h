@@ -2,6 +2,7 @@
 
 #include <sdal/Dataset.h>
 #include <sdal/drivers/Driver.h>
+#include <sdal/sdal_export.h>
 
 #include <memory>
 #include <stdexcept>
@@ -18,7 +19,7 @@ namespace sdal {
  * May be called any number of times with minor performance impact, uses @ref std::call_once behind the scenes.
  *
  */
-void initialize();
+SDAL_EXPORT void initialize();
 
 namespace options {
 /// Give to specify which driver to use
@@ -36,7 +37,7 @@ bool isFalsy(const std::string &value);
 /// @endinternal
 }
 
-class OpenError : public std::runtime_error
+class SDAL_EXPORT OpenError : public std::runtime_error
 {
 public:
     using std::runtime_error::runtime_error;
@@ -63,5 +64,21 @@ public:
  * @return A @ref std::unique_ptr to an opened @ref Dataset, from which the data can be read
  * @throws OpenError when no data could be opened
  */
-std::unique_ptr<Dataset> open(const std::string &source, const drivers::OpenOptions &options = {});
+SDAL_EXPORT std::unique_ptr<Dataset> open(const std::string &source, const drivers::OpenOptions &options = {});
+
+/**
+ * @brief Metadata about a driver
+ */
+struct SDAL_EXPORT DriverMetadata
+{
+    std::string name;
+    std::string description;
+    std::vector<std::string> fileNameSuffixes;
+};
+/**
+ * @brief Returns metadata about the drivers currently available
+ *
+ * Intended usage is populating UI elements such as file name filters.
+ */
+SDAL_EXPORT std::vector<DriverMetadata> driverMetadata();
 }

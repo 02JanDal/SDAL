@@ -52,9 +52,13 @@ function(add_sdal_test)
         target_compile_definitions(test_${arg_NAME} PRIVATE GEOEASY_LOCATION="$<TARGET_PROPERTY:geoeasy,_EP_SOURCE_DIR>/src/tsdata")
         add_dependencies(test_${arg_NAME} geoeasy)
     endif()
+    if("gama" IN_LIST arg_DATA)
+        target_compile_definitions(test_${arg_NAME} PRIVATE GAMA_LOCATION="${gama_source_dir}/tests")
+    endif()
 
     add_test(NAME test_${arg_NAME} COMMAND test_${arg_NAME})
 endfunction()
 
 add_sdal_test(NAME string)
 add_sdal_test(NAME gsi DATA totalopenstation geoeasy)
+add_sdal_test(NAME krumm DATA gama)

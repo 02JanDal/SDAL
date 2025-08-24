@@ -39,6 +39,7 @@ public:
 
     virtual std::string name() const = 0;
     virtual std::string description() const = 0;
+    virtual std::vector<std::string> fileNameSuffixes() const { return {}; }
 
     virtual std::unique_ptr<Driver> open(const std::string &source, const OpenOptions &options) const = 0;
     /**

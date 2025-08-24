@@ -21,6 +21,22 @@ std::vector<Point> Driver::points() const
                 result.emplace(point.name, point);
             }
         }
+        if (entry.observations.has_value()) {
+            for (const Observation &o : entry.observations->observations) {
+                if (result.count(o.point) == 0) {
+                    result.emplace(o.point, Point{ .name = o.point });
+                }
+                if (auto it = result.find(o.point); it != result.end()) {
+                    it->second.attributes.insert(o.attributes.cbegin(), o.attributes.cend());
+                }
+            }
+            if (entry.observations->station.has_value()) {
+                const std::string station = entry.observations->station.value();
+                if (result.count(station) == 0) {
+                    result.emplace(station, Point{ .name = station });
+                }
+            }
+        }
     }
     std::vector<Point> resultAsList;
     std::transform(result.cbegin(), result.cend(), std::back_inserter(resultAsList), [](auto &&v) { return v.second; });

@@ -45,6 +45,7 @@ public:
 
     std::string name() const override { return NAME; }
     std::string description() const override { return "Leica GSI"; }
+    std::vector<std::string> fileNameSuffixes() const override { return { ".gsi" }; }
     int identifyRanked(const std::string &source, const OpenOptions &options) const override;
 
 protected:
